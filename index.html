@@ -3,131 +3,394 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Driveza: Rent-a-car marketplace and fleet ERP · Demo by NeuroSpark AI</title>
-  <meta name="description" content="Watch the demo and try Driveza, a rent-a-car marketplace and fleet management ERP for Pakistan, designed and developed by NeuroSpark AI.">
-  <meta property="og:title" content="Driveza · Product demo by NeuroSpark AI">
-  <meta property="og:description" content="Rent-a-car marketplace + fleet management ERP. Watch the video and try the interactive demo.">
-  <meta property="og:image" content="assets/img/poster.jpg">
+  <title>Driveza · Car rental marketplace & fleet management platform · by NeuroSpark AI</title>
+  <meta name="description" content="Driveza is a complete platform for car rental businesses in Pakistan: an online marketplace for customers, an ERP for rental companies, a driver app and a platform admin, all connected. Designed and developed by NeuroSpark AI.">
+  <meta name="theme-color" content="#0b7a70">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Driveza · Run your car rental business on one platform">
+  <meta property="og:description" content="Marketplace, fleet ERP, driver app and admin in one connected system. Watch the demo and try it live. By NeuroSpark AI.">
+  <meta property="og:image" content="https://haseeb35.github.io/Rental-Demo-NeuroSpark-AI/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://haseeb35.github.io/Rental-Demo-NeuroSpark-AI/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/neurospark-logo.png">
   <link rel="preconnect" href="https://rsms.me/">
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    body { background: #fff; }
-    .l-nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ink-200); }
-    .l-nav .inner { display: flex; align-items: center; gap: 16px; height: 68px; }
-    .ns { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--ns-navy); text-decoration: none; }
-    .ns img { width: 40px; height: 40px; }
-    .l-nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: .92rem; }
-    .l-nav .links a { color: var(--ink-700); }
-    .l-nav .links a.btn { color: #fff; }
-    .l-hero { padding: 72px 0 40px; text-align: center; background: radial-gradient(circle at 20% 10%, rgba(34,184,230,.10), transparent 40%), radial-gradient(circle at 80% 0%, rgba(124,92,240,.10), transparent 40%); }
-    .l-hero .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--ink-200); font-size: .85rem; color: var(--ink-700); box-shadow: var(--shadow); }
-    .l-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -.03em; margin: 20px auto 16px; max-width: 900px; }
-    .l-hero h1 .drv { color: var(--brand-600); }
-    .l-hero p { font-size: 1.15rem; color: var(--ink-700); max-width: 720px; margin: 0 auto; }
-    .l-hero .cta { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn.ns-btn { background: var(--ns-grad); border: 0; box-shadow: 0 10px 30px rgba(124,92,240,.25); }
-    .btn.ns-btn:hover { filter: brightness(1.05); }
-    .video-wrap { max-width: 1080px; margin: 40px auto 0; padding: 0 24px; }
-    .video-frame { border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(19,35,58,.22); border: 1px solid var(--ink-200); background: #000; }
-    .video-frame video { width: 100%; display: block; aspect-ratio: 16 / 9; }
-    .section { padding: 80px 0; }
-    .section.alt { background: var(--ink-50); border-top: 1px solid var(--ink-200); border-bottom: 1px solid var(--ink-200); }
-    .s-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
-    .s-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin: 8px 0 12px; }
-    .s-head p { color: var(--ink-700); font-size: 1.05rem; }
-    .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .app-card { background: #fff; border: 1px solid var(--ink-200); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
-    .app-card:hover { transform: translateY(-3px); box-shadow: 0 20px 50px rgba(19,35,58,.12); text-decoration: none; }
-    .app-card .shot { aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-50); border-bottom: 1px solid var(--ink-200); }
-    .app-card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .app-card .shot.phone-shot { display: flex; justify-content: center; align-items: flex-start; background: linear-gradient(135deg,#0f766e,#134e4a); padding-top: 18px; }
-    .app-card .shot.phone-shot img { width: 46%; height: auto; border-radius: 18px 18px 0 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-    .app-card .txt { padding: 22px 24px 24px; }
-    .app-card .num { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-600); }
-    .app-card h3 { font-size: 1.35rem; margin: 6px 0 8px; }
-    .app-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--ink-700); font-size: .95rem; line-height: 1.7; }
-    .app-card .go { margin-top: 16px; font-weight: 700; color: var(--brand-600); }
-    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
-    .flow .card { position: relative; padding-top: 52px; }
-    .flow .card::before { counter-increment: s; content: counter(s); position: absolute; top: 16px; left: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--ns-grad); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
-    .flow h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .stack-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .stack-chips span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--ink-200); font-weight: 600; font-size: .92rem; }
-    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-    .highlights .card h3 { font-size: 1rem; }
-    .cta-band { background: var(--ns-navy); color: #fff; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; position: relative; overflow: hidden; }
-    .cta-band::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 85% 20%, rgba(124,92,240,.35), transparent 40%), radial-gradient(circle at 10% 100%, rgba(34,184,230,.25), transparent 40%); pointer-events: none; }
-    .cta-band > * { position: relative; z-index: 1; }
-    .cta-band .logo-box { width: 110px; height: 110px; background: #fff; border-radius: 22px; padding: 10px; }
-    .cta-band h2 { font-size: 2rem; font-weight: 800; }
-    .cta-band p { opacity: .85; margin-top: 8px; font-size: 1.05rem; }
-    .l-foot { padding: 32px 0 40px; color: var(--ink-500); font-size: .88rem; }
-    @media (max-width: 900px) { .apps, .highlights { grid-template-columns: 1fr; } .flow { grid-template-columns: 1fr 1fr; } .cta-band { grid-template-columns: 1fr; text-align: center; padding: 36px 24px; } .cta-band .logo-box { margin: 0 auto; } .l-nav .links .hide-sm { display: none; } }
-    @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <nav class="l-nav"><div class="container inner">
-    <a class="ns" href="https://neurosparkai.co" target="_blank" rel="noopener"><img src="assets/img/neurospark-logo.png" alt="NeuroSpark AI logo">NeuroSpark&nbsp;<span class="ns-ai">AI</span></a>
-    <div class="links"><a class="hide-sm" href="#video">Video</a><a class="hide-sm" href="#apps">The apps</a><a class="hide-sm" href="#how">How it works</a><a class="btn sm" href="demo.html#/customer">Try the demo</a></div>
-  </div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.6"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-width="1.6"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+    <symbol id="i-usercheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+  </defs>
+</svg>
 
-  <header class="l-hero">
-    <div class="container">
-      <span class="kicker">A product by <b>NeuroSpark <span class="ns-ai">AI</span></b></span>
-      <h1><span class="drv">Driveza</span>: the rent-a-car marketplace and fleet ERP for Pakistan</h1>
-      <p>Customers find and book verified cars with transparent pricing. Rental companies run fleet, bookings, drivers and finance from the same system. One platform, four connected apps.</p>
-      <div class="cta"><a class="btn ns-btn" href="demo.html#/customer">Try the interactive demo →</a><a class="btn secondary" href="#video">Watch the 4-minute video</a></div>
+<nav class="nav" id="nav">
+  <div class="container inner">
+    <a class="brand" href="#top" aria-label="Driveza by NeuroSpark AI">
+      <img class="mark" src="assets/img/neurospark-logo.png" alt="">
+      <span class="names"><span class="product">Driveza</span><br><span class="by">by NeuroSpark <span class="ns-ai">AI</span></span></span>
+    </a>
+    <div class="links">
+      <a href="#platform">Platform</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#video">Video</a><a href="#security">Security</a><a href="#faq">FAQ</a>
     </div>
-    <div class="video-wrap" id="video">
-      <div class="video-frame"><video controls preload="metadata" playsinline poster="assets/img/poster.jpg"><source src="assets/driveza-demo.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/driveza-demo.mp4">Download it</a>.</video></div>
-      <p class="muted small" style="text-align:center;margin-top:12px">Narrated walkthrough of the real Driveza apps: one booking, from search to approval, driver trip and platform admin.</p>
+    <div class="actions">
+      <a class="btn btn-light btn-sm" href="#video"><svg><use href="#i-play"/></svg>Watch video</a>
+      <a class="btn btn-primary btn-sm" href="demo.html#/customer">Try live demo</a>
     </div>
-  </header>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#platform">Platform</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#video">Video</a><a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="demo.html#/customer">Try the live demo</a>
+  </div>
+</nav>
 
-  <section class="section alt" id="apps">
-    <div class="container">
-      <div class="s-head"><span class="eyebrow">Four apps, one backend</span><h2>Click into any app and try it yourself</h2><p>The interactive demo runs entirely in your browser with fictional data. Book a car as a customer, then switch to the Business ERP and watch the request arrive.</p></div>
-      <div class="apps">
-        <a class="app-card" href="demo.html#/customer"><div class="shot"><img src="assets/img/customer.jpg" alt="Driveza customer marketplace showing car search results"></div><div class="txt"><div class="num">1 · Customer marketplace</div><h3>Find, compare and book</h3><p class="muted">A web app and installable PWA for customers.</p><ul><li>Search by city, dates, self-drive or with driver</li><li>Trip total, driver, delivery and deposit shown upfront</li><li>Passwordless sign-in with a one-time SMS code</li></ul><div class="go">Open customer app →</div></div></a>
-        <a class="app-card" href="demo.html#/business"><div class="shot"><img src="assets/img/business.jpg" alt="Driveza Business ERP dashboard"></div><div class="txt"><div class="num">2 · Business ERP</div><h3>Run the whole rental company</h3><p class="muted">For owners, booking managers, fleet managers and accountants.</p><ul><li>Approve requests, assign drivers, record payments</li><li>Availability calendar, fleet and maintenance</li><li>Double-entry finance ledger and reports</li></ul><div class="go">Open Business ERP →</div></div></a>
-        <a class="app-card" href="demo.html#/driver"><div class="shot phone-shot"><img src="assets/img/driver.jpg" alt="Driveza driver app on a phone"></div><div class="txt"><div class="num">3 · Driver app</div><h3>Trips in every driver's pocket</h3><p class="muted">An installable PWA that keeps working offline.</p><ul><li>Assigned trips appear instantly</li><li>One-tap directions and customer notes</li><li>Status updates the company sees live</li></ul><div class="go">Open driver app →</div></div></a>
-        <a class="app-card" href="demo.html#/admin"><div class="shot"><img src="assets/img/admin.jpg" alt="Driveza Super Admin reviewing a rental company"></div><div class="txt"><div class="num">4 · Super Admin</div><h3>Keep the marketplace trustworthy</h3><p class="muted">For the Driveza platform team.</p><ul><li>Verify rental companies and their documents</li><li>Platform dashboard: GMV, commission, disputes</li><li>Two-factor sign-in and full audit logging</li></ul><div class="go">Open Super Admin →</div></div></a>
+<header class="hero" id="top">
+  <div class="container grid">
+    <div class="reveal">
+      <span class="pill"><span class="tag">New</span>Marketplace + fleet ERP, built for Pakistan</span>
+      <h1>Run your entire <span class="hl">car rental business</span> on one platform</h1>
+      <p class="lead">Driveza connects customers, rental companies and drivers in one system. Customers book verified cars with every charge shown upfront. You manage fleet, bookings, drivers and finance from a single dashboard, with zero double bookings.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="demo.html#/customer">Try the live demo <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-light" href="#video"><svg><use href="#i-play"/></svg>Watch the 4-min video</a>
+      </div>
+      <div class="checks">
+        <span><svg><use href="#i-check"/></svg>No double bookings</span>
+        <span><svg><use href="#i-check"/></svg>Every charge shown upfront</span>
+        <span><svg><use href="#i-check"/></svg>Works on any phone</span>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="how">
-    <div class="container">
-      <div class="s-head"><span class="eyebrow">How a booking flows</span><h2>One booking, every app in sync</h2><p>Because every app shares one backend and one database, a marketplace booking instantly blocks the same car in the company's ERP. Double bookings are impossible.</p></div>
-      <div class="flow">
-        <div class="card"><h3>Customer books</h3><p class="muted small">Picks a car, sees the full price and confirms with a one-time code.</p></div>
-        <div class="card"><h3>Company approves</h3><p class="muted small">The request lands on the ERP dashboard. One click approves it and notifies the customer.</p></div>
-        <div class="card"><h3>Driver drives</h3><p class="muted small">The assigned driver gets the trip on their phone and updates its status.</p></div>
-        <div class="card"><h3>Money is tracked</h3><p class="muted small">Payments, deposits and commission post to a double-entry ledger automatically.</p></div>
-      </div>
-      <div class="highlights">
-        <div class="card"><h3>Multi-tenant and secure</h3><p class="muted small">Row-level security isolates every rental company's data. Tokens never reach browser JavaScript.</p></div>
-        <div class="card"><h3>Built for Pakistan</h3><p class="muted small">Rupee pricing, CNIC and licence checks, mobile-first OTP sign-in and cash or bank-transfer payments.</p></div>
-        <div class="card"><h3>Installable apps</h3><p class="muted small">Customer and driver apps install like native apps, with push notifications and offline support.</p></div>
-      </div>
-      <div style="margin-top:40px"><div class="stack-chips"><span>Next.js 16</span><span>React 19</span><span>NestJS 11</span><span>PostgreSQL 18</span><span>Redis</span><span>TypeScript</span><span>Tailwind CSS</span><span>PWA</span></div></div>
+    <div class="hero-visual reveal">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">business.driveza.pk</span></div><img src="assets/shots/erp-dashboard.jpg" alt="Driveza Business ERP dashboard showing booking requests, pickups, returns and fleet status" width="2160" height="1350"></div>
+      <div class="phone"><img src="assets/shots/driver-trip.jpg" alt="Driveza driver app showing an assigned trip"></div>
+      <div class="float-card fc-1"><span class="ic"><svg><use href="#i-bell"/></svg></span><span><b>New booking request</b><span class="muted">Toyota Corolla · 3 days · Rs 36,000</span></span></div>
+      <div class="float-card fc-2"><span class="ic"><svg><use href="#i-shield"/></svg></span><span><b>Car held automatically</b><span class="muted">No other customer can book these dates</span></span></div>
     </div>
-  </section>
+  </div>
+</header>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="cta-band">
-        <div class="logo-box"><img src="assets/img/neurospark-logo.png" alt="NeuroSpark AI logo"></div>
-        <div><h2>Designed &amp; developed by NeuroSpark AI</h2><p>We build marketplaces, ERPs and AI-powered products from idea to launch. Let's build your next product.</p></div>
-        <a class="btn ns-btn" href="https://neurosparkai.co" target="_blank" rel="noopener">Visit neurosparkai.co →</a>
+<div class="strip">
+  <div class="inner">
+    <span class="label">Built for</span>
+    <span class="item"><svg><use href="#i-building"/></svg>Rental companies</span>
+    <span class="item"><svg><use href="#i-route"/></svg>Chauffeur services</span>
+    <span class="item"><svg><use href="#i-pin"/></svg>Multi-branch fleets</span>
+    <span class="item"><svg><use href="#i-layers"/></svg>Marketplace operators</span>
+    <span class="item"><svg><use href="#i-users"/></svg>Corporate travel</span>
+  </div>
+</div>
+
+<section class="sec" id="problem">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">Why Driveza</span><h2>Renting a car shouldn't run on WhatsApp and notebooks</h2><p>Most rental businesses still manage bookings by phone, chat and spreadsheets. Customers wait for replies and get surprised by hidden charges. Driveza replaces all of it with one reliable system.</p></div>
+    <div class="ps">
+      <div class="col before reveal">
+        <div class="tagline">Without Driveza</div><h3>The everyday chaos</h3>
+        <ul>
+          <li><svg><use href="#i-x"/></svg><span><b>Double bookings.</b> The same car promised to two customers because bookings live in chats and notebooks.</span></li>
+          <li><svg><use href="#i-x"/></svg><span><b>Hidden charges.</b> Delivery, driver, fuel and deposit mentioned late, so customers lose trust.</span></li>
+          <li><svg><use href="#i-x"/></svg><span><b>Damage disputes.</b> No record of the car's condition at pickup, so every scratch becomes an argument.</span></li>
+          <li><svg><use href="#i-x"/></svg><span><b>Unclear money.</b> Refundable deposits mixed with revenue, so nobody knows the real income.</span></li>
+          <li><svg><use href="#i-x"/></svg><span><b>No overview.</b> Fleet status, maintenance, document expiry and driver schedules scattered everywhere.</span></li>
+        </ul>
+      </div>
+      <div class="col after reveal">
+        <div class="tagline">With Driveza</div><h3>One reliable system</h3>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><span><b>Real availability.</b> Customers only see cars that are actually free. The database itself blocks overlapping bookings.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Transparent pricing.</b> Rental, driver, delivery and deposit are itemised before the customer confirms.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Documented handovers.</b> Photos, fuel and mileage recorded at pickup and return, attached to the booking.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Accounting done right.</b> Every payment posts to a double-entry ledger; deposits are held, never counted as income.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Everything in one dashboard.</b> Requests, pickups, returns, fleet, drivers and documents at a glance.</span></li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer class="l-foot"><div class="container row between wrap"><span>© 2026 NeuroSpark AI · <a href="https://neurosparkai.co" target="_blank" rel="noopener">neurosparkai.co</a></span><span>All names, companies and data in this demo are fictional.</span></div></footer>
+<section class="sec tint" id="platform">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">The platform</span><h2>Four connected apps. One source of truth.</h2><p>Every person in the rental journey gets an app designed for their job, and all four share the same backend and database. A booking made on the marketplace appears in the company's ERP and on the driver's phone instantly.</p></div>
+    <div class="apps">
+      <a class="app reveal" href="demo.html#/customer"><span class="ic"><svg><use href="#i-search"/></svg></span><span class="who">For customers</span><h3>Customer marketplace</h3><p>Search verified cars by city and dates, compare full trip prices and book in minutes with a one-time SMS code.</p><span class="go">Try it →</span></a>
+      <a class="app reveal" href="demo.html#/business"><span class="ic"><svg><use href="#i-building"/></svg></span><span class="who">For rental companies</span><h3>Business ERP</h3><p>Bookings, fleet, calendar, drivers, maintenance, branches, staff, finance and reports for owners and their team.</p><span class="go">Try it →</span></a>
+      <a class="app reveal" href="demo.html#/driver"><span class="ic"><svg><use href="#i-phone"/></svg></span><span class="who">For drivers</span><h3>Driver app</h3><p>Assigned trips with pickup details, one-tap directions, customer notes and status updates, even offline.</p><span class="go">Try it →</span></a>
+      <a class="app reveal" href="demo.html#/admin"><span class="ic"><svg><use href="#i-shield"/></svg></span><span class="who">For the platform team</span><h3>Super Admin</h3><p>Verify rental companies and documents, track commission and GMV, resolve disputes and monitor the platform.</p><span class="go">Try it →</span></a>
+    </div>
+    <div class="hub reveal"><svg><use href="#i-db"/></svg><span><b>One backend, one database.</b> No syncing, no copies, no "let me check and call you back". Every app always shows the same truth.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="container">
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="eyebrow">Customer marketplace</span>
+        <h3>Customers see the real price before they book</h3>
+        <p>A fast, mobile-friendly marketplace where customers find cars from verified rental companies and know exactly what they'll pay.</p>
+        <ul class="bullets">
+          <li><span class="ic"><svg><use href="#i-search"/></svg></span><span><b>Search that respects real availability</b><span>Filter by city, dates, self-drive or with driver, category and budget. Booked cars never appear.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-receipt"/></svg></span><span><b>Itemised trip total</b><span>Daily rate, driver charge, delivery and the refundable deposit, shown separately for the exact dates.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-key"/></svg></span><span><b>Passwordless sign-in</b><span>A mobile number and a one-time SMS code. Nothing to remember, nothing to leak.</span></span></li>
+        </ul>
+        <a class="try" href="demo.html#/customer/search">Search cars in the demo <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="shot-stack reveal"><div class="glow"></div>
+        <div class="browser back"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shots/customer-search.jpg" alt=""></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">driveza.pk/cars/toyota-corolla</span></div><img src="assets/shots/customer-car.jpg" alt="Car details page with a transparent price breakdown"></div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="copy reveal">
+        <span class="eyebrow">Bookings and approvals</span>
+        <h3>Every request in one place, decided in one click</h3>
+        <p>New marketplace requests land on the dashboard the moment they're made. The car is held automatically while you decide.</p>
+        <ul class="bullets">
+          <li><span class="ic"><svg><use href="#i-zap"/></svg></span><span><b>Approve or decline instantly</b><span>Or switch on instant booking. The customer is notified automatically either way.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-usercheck"/></svg></span><span><b>Assign drivers that are actually free</b><span>Only drivers available for the whole trip are offered. No clashes.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-camera"/></svg></span><span><b>Handover and return, documented</b><span>Record payments, collect and refund deposits, and capture inspections at pickup and return.</span></span></li>
+        </ul>
+        <a class="try" href="demo.html#/business/bookings">Approve a booking in the demo <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="shot-stack reveal"><div class="glow"></div>
+        <div class="browser back"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shots/erp-bookings.jpg" alt=""></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">business.driveza.pk/bookings</span></div><img src="assets/shots/erp-booking.jpg" alt="Booking request with approve and decline buttons"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="eyebrow">Fleet and availability</span>
+        <h3>See your whole fleet at a glance</h3>
+        <p>A live calendar shows which car is booked, held for a request or in the workshop, across every branch.</p>
+        <ul class="bullets">
+          <li><span class="ic"><svg><use href="#i-calendar"/></svg></span><span><b>Availability calendar</b><span>Bookings, pending requests and maintenance downtime side by side, two weeks at a time.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-wrench"/></svg></span><span><b>Maintenance and documents</b><span>Schedule services and get warned before registration, insurance or licences expire.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Branches and partner cars</b><span>Run multiple branches and add partner-owned vehicles with transparent earnings statements.</span></span></li>
+        </ul>
+        <a class="try" href="demo.html#/business/calendar">Open the calendar in the demo <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="shot-stack reveal"><div class="glow"></div>
+        <div class="browser back"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shots/erp-fleet.jpg" alt=""></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">business.driveza.pk/calendar</span></div><img src="assets/shots/erp-calendar.jpg" alt="Fleet availability calendar"></div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="copy reveal">
+        <span class="eyebrow">Finance and reports</span>
+        <h3>Know your real income, not just your cash</h3>
+        <p>Every rupee is posted to a proper double-entry ledger automatically, so your numbers are always right.</p>
+        <ul class="bullets">
+          <li><span class="ic"><svg><use href="#i-wallet"/></svg></span><span><b>Deposits are held, never income</b><span>Security deposits are tracked as liabilities until they're returned.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-receipt"/></svg></span><span><b>Advances until the trip is done</b><span>Payments count as revenue only when a rental is completed. Invoices and agreements as PDF.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-chart"/></svg></span><span><b>Reports that guide decisions</b><span>Revenue, fleet utilisation, expenses and booking performance.</span></span></li>
+        </ul>
+        <a class="try" href="demo.html#/business/finance">See the ledger in the demo <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="shot-stack reveal"><div class="glow"></div>
+        <div class="browser back"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shots/erp-reports.jpg" alt=""></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">business.driveza.pk/finance</span></div><img src="assets/shots/erp-finance.jpg" alt="Double-entry finance ledger"></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="eyebrow">Driver app</span>
+        <h3>Trips in every driver's pocket</h3>
+        <p>Drivers install the app from their browser in seconds. Trips assigned in the ERP show up immediately, with everything needed to do the job.</p>
+        <ul class="bullets">
+          <li><span class="ic"><svg><use href="#i-bell"/></svg></span><span><b>Instant trip alerts</b><span>Push notifications for new assignments and changes.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-route"/></svg></span><span><b>One-tap directions</b><span>Pickup and return locations open straight in Maps, with the customer's notes.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-refresh"/></svg></span><span><b>Works with weak signal</b><span>Status updates are saved offline and synced when the phone reconnects.</span></span></li>
+        </ul>
+        <a class="try" href="demo.html#/driver/trips">Open the driver app in the demo <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="phone-feature reveal"><div class="glow"></div>
+        <div class="phone"><img src="assets/shots/driver-trips.jpg" alt="Driver app trip list"></div>
+        <div class="phone"><img src="assets/shots/driver-trip.jpg" alt="Driver app trip details"></div>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="copy reveal">
+        <span class="eyebrow">Platform administration</span>
+        <h3>A marketplace customers can trust</h3>
+        <p>The platform team reviews every rental company before it can list cars, and keeps an eye on the whole marketplace.</p>
+        <ul class="bullets">
+          <li><span class="ic"><svg><use href="#i-file"/></svg></span><span><b>Company verification</b><span>Review business details and documents, approve or request changes.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-chart"/></svg></span><span><b>Platform dashboard</b><span>Businesses, listed vehicles, bookings, GMV, commission and disputes.</span></span></li>
+          <li><span class="ic"><svg><use href="#i-message"/></svg></span><span><b>Disputes and reviews</b><span>Resolve charge disputes with inspection evidence and moderate customer reviews.</span></span></li>
+        </ul>
+        <a class="try" href="demo.html#/admin">Approve a company in the demo <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="shot-stack reveal"><div class="glow"></div>
+        <div class="browser back"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shots/admin-dashboard.jpg" alt=""></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">admin.driveza.pk/businesses</span></div><img src="assets/shots/admin-tenant.jpg" alt="Super Admin reviewing a rental company"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="capabilities">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">Capabilities</span><h2>Everything a rental business needs</h2><p>Not just a listing site. Driveza is the operating system for the whole rental, from the first search to the returned deposit.</p></div>
+    <div class="caps reveal">
+      <div class="cap"><span class="ic"><svg><use href="#i-shield"/></svg></span><h4>Double-booking protection</h4><p>Overlapping bookings are rejected by the database itself, even if two people book at the same second.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-receipt"/></svg></span><h4>Transparent pricing engine</h4><p>Daily rates, driver and delivery charges, deposits, mileage limits and extra-km rates per car.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-usercheck"/></svg></span><h4>Customer verification</h4><p>CNIC and driving licence checks, visible to staff only for their own bookings.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-camera"/></svg></span><h4>Handover inspections</h4><p>Photos, odometer, fuel and condition at pickup and return: evidence for every rental.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-route"/></svg></span><h4>Driver dispatch</h4><p>Assign free drivers, track trip status and keep customers' phone numbers private until needed.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-wallet"/></svg></span><h4>Payments and deposits</h4><p>Cash and bank transfers recorded by staff, deposits collected and refunded, refunds tracked.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-users"/></svg></span><h4>Staff roles</h4><p>Owner, booking manager, fleet manager, accountant and driver, each seeing only what they need.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-key"/></svg></span><h4>Partner vehicles</h4><p>Grow your fleet with owner-partner cars and generate settlement statements automatically.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-wrench"/></svg></span><h4>Maintenance and expenses</h4><p>Service schedules, downtime on the calendar and expenses that feed into reports.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-bell"/></svg></span><h4>Notifications</h4><p>In-app and push notifications for requests, approvals, reminders and trip updates.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-star"/></svg></span><h4>Reviews and disputes</h4><p>Verified reviews after completed rentals; charge disputes resolved with evidence.</p></div>
+      <div class="cap"><span class="ic"><svg><use href="#i-phone"/></svg></span><h4>Installable apps</h4><p>Customer and driver apps install from the browser like native apps. No app store needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="how">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">How it works</span><h2>One booking, start to finish</h2><p>Here's what happens when a customer rents a car with a driver, and which app each step happens in.</p></div>
+    <div class="journey reveal">
+      <div class="step"><div class="num"><svg><use href="#i-search"/></svg></div><h4>1. Search</h4><p>The customer picks dates and sees only free cars with full prices.</p><span class="app-tag">Customer app</span></div>
+      <div class="step"><div class="num"><svg><use href="#i-key"/></svg></div><h4>2. Request</h4><p>Signs in with an SMS code and books. The car is held instantly.</p><span class="app-tag">Customer app</span></div>
+      <div class="step"><div class="num"><svg><use href="#i-zap"/></svg></div><h4>3. Approve</h4><p>The company approves in one click and a free driver is assigned.</p><span class="app-tag">Business ERP</span></div>
+      <div class="step"><div class="num"><svg><use href="#i-camera"/></svg></div><h4>4. Handover</h4><p>Payment and deposit recorded, condition and fuel inspected.</p><span class="app-tag">Business ERP</span></div>
+      <div class="step"><div class="num"><svg><use href="#i-route"/></svg></div><h4>5. Drive</h4><p>The driver gets the trip and updates its status along the way.</p><span class="app-tag">Driver app</span></div>
+      <div class="step"><div class="num"><svg><use href="#i-check"/></svg></div><h4>6. Return</h4><p>Return inspection, deposit refunded, income and commission posted.</p><span class="app-tag">ERP + Admin</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="video" style="padding-top:0">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">See it in action</span><h2>Watch the 4-minute product tour</h2><p>A narrated walkthrough of the real Driveza platform: one booking moving through all four apps.</p></div>
+    <div class="video-card reveal"><video id="tour" controls preload="metadata" playsinline poster="assets/img/poster.jpg"><source src="assets/driveza-demo.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/driveza-demo.mp4">Download it</a>.</video></div>
+    <div class="chapters reveal">
+      <button data-t="11"><small>0:11</small><span>Customer marketplace</span></button>
+      <button data-t="76.6"><small>1:16</small><span>Business ERP</span></button>
+      <button data-t="150.5"><small>2:30</small><span>Driver app</span></button>
+      <button data-t="190.2"><small>3:10</small><span>Super Admin</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="security">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">Security and reliability</span><h2>Built like a bank, not a spreadsheet</h2><p>Rental companies trust Driveza with their customers, cars and money. The platform is engineered so that trust is never misplaced.</p></div>
+    <div class="trust">
+      <div class="card reveal"><span class="ic"><svg><use href="#i-db"/></svg></span><div><h4>Complete data isolation</h4><p>Every company's data is separated at the database level with row-level security. One company can never see another's bookings, customers or finances.</p></div></div>
+      <div class="card reveal"><span class="ic"><svg><use href="#i-lock"/></svg></span><div><h4>Encrypted personal data</h4><p>CNIC and licence numbers are encrypted with AES-256. Sign-in tokens live in secure cookies that browser scripts can't read.</p></div></div>
+      <div class="card reveal"><span class="ic"><svg><use href="#i-shield"/></svg></span><div><h4>Two-factor admin access</h4><p>Platform administrators sign in with a password plus an authenticator code, and sensitive actions are written to an audit log.</p></div></div>
+      <div class="card reveal"><span class="ic"><svg><use href="#i-calendar"/></svg></span><div><h4>Guaranteed availability</h4><p>Double bookings are blocked by database constraints, not by hoping two people don't click at the same time.</p></div></div>
+    </div>
+    <div class="stack reveal"><span>Next.js 16</span><span>React 19</span><span>NestJS 11</span><span>PostgreSQL 18</span><span>Redis</span><span>TypeScript</span><span>Tailwind CSS</span><span>Progressive Web Apps</span></div>
+  </div>
+</section>
+
+<section class="sec tint" id="work-with-us">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">Work with NeuroSpark AI</span><h2>Make Driveza yours</h2><p>Driveza is built and ready. Choose how you'd like to use it, and NeuroSpark AI will help you launch.</p></div>
+    <div class="offer">
+      <div class="card reveal"><span class="kicker">For rental companies</span><h3>Run your fleet on Driveza</h3><p>Move your bookings, fleet, drivers and finance off WhatsApp and spreadsheets.</p>
+        <ul><li><svg><use href="#i-tick"/></svg>Business ERP for your whole team</li><li><svg><use href="#i-tick"/></svg>Driver app for your drivers</li><li><svg><use href="#i-tick"/></svg>Listing on the Driveza marketplace</li><li><svg><use href="#i-tick"/></svg>Setup and onboarding support</li></ul>
+        <a class="btn btn-light" href="https://neurosparkai.co" target="_blank" rel="noopener">Talk to us</a></div>
+      <div class="card featured reveal"><span class="kicker">For entrepreneurs</span><h3>Launch your own rental marketplace</h3><p>Your brand, your cities, your commission. A complete marketplace business, ready to launch.</p>
+        <ul><li><svg><use href="#i-tick"/></svg>All four apps under your brand</li><li><svg><use href="#i-tick"/></svg>Your pricing, policies and commission</li><li><svg><use href="#i-tick"/></svg>Company verification and admin tools</li><li><svg><use href="#i-tick"/></svg>Deployment and launch support</li></ul>
+        <a class="btn btn-ns" href="https://neurosparkai.co" target="_blank" rel="noopener">Start a conversation</a></div>
+      <div class="card reveal"><span class="kicker">For any business</span><h3>Build something custom</h3><p>Need a marketplace, ERP or AI-powered product for another industry? Driveza shows what we build.</p>
+        <ul><li><svg><use href="#i-tick"/></svg>Product design and development</li><li><svg><use href="#i-tick"/></svg>Web apps, PWAs and dashboards</li><li><svg><use href="#i-tick"/></svg>Secure, scalable architecture</li><li><svg><use href="#i-tick"/></svg>From idea to launch</li></ul>
+        <a class="btn btn-light" href="https://neurosparkai.co" target="_blank" rel="noopener">Visit neurosparkai.co</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="container">
+    <div class="head center reveal"><span class="eyebrow">FAQ</span><h2>Questions clients ask</h2></div>
+    <div class="faq reveal">
+      <details><summary>Is Driveza a real, working product?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Yes. The video shows the real platform running: four web apps on a shared backend and PostgreSQL database. The interactive demo on this site is a lightweight copy with fictional data, so you can click around safely without an account.</p></details>
+      <details><summary>Can it carry our brand and match how we work?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Yes. Branding, cities, pricing rules, deposits, cancellation policies, booking approval (request or instant) and commission can all be configured for your business. NeuroSpark AI can also adapt workflows to your needs.</p></details>
+      <details><summary>Do customers and drivers need to download an app?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>No. Everything works in any modern browser. Customers and drivers can also install the apps to their home screen straight from the browser, with notifications and offline support, without going through an app store.</p></details>
+      <details><summary>How are payments handled?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Today, staff record cash and bank-transfer payments, deposits and refunds, and each one is posted to the ledger automatically. Online payment gateways can be connected through the platform's existing payment interface.</p></details>
+      <details><summary>How exactly are double bookings prevented?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>The database refuses any booking that overlaps another active booking or maintenance block for the same car. Because the rule lives in the database itself, it holds even when two customers book the same car at the same second.</p></details>
+      <details><summary>Is our data secure?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Each company's data is isolated with row-level security, personal identity numbers are encrypted, sign-in tokens are never exposed to browser scripts, administrators use two-factor sign-in, and sensitive actions are audit-logged.</p></details>
+      <details><summary>Can we manage multiple branches, staff and partner cars?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Yes. Add branches, invite staff with roles (owner, booking manager, fleet manager, accountant, driver), and include partner-owned vehicles with automatic settlement statements.</p></details>
+      <details><summary>How do we get started?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Try the live demo, then contact NeuroSpark AI. Because the core platform is already built, getting started is about configuring it for your business, adding your fleet and training your team rather than building from scratch.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="container reveal" id="contact">
+  <div class="cta">
+    <div>
+      <h2>Ready to run your rental business the modern way?</h2>
+      <p>Explore every app in the live demo, or talk to NeuroSpark AI about bringing Driveza to your company.</p>
+      <div class="btns"><a class="btn btn-primary" href="demo.html#/customer">Try the live demo <svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost-dark" href="https://neurosparkai.co" target="_blank" rel="noopener">Contact NeuroSpark AI</a></div>
+    </div>
+    <div class="ns-card"><img class="logo" src="assets/img/neurospark-logo.png" alt="NeuroSpark AI logo"><span class="nm">NeuroSpark <span class="ns-ai">AI</span></span><span class="ds">Designed and developed Driveza.<br>We build marketplaces, ERPs and AI-powered products.</span><a href="https://neurosparkai.co" target="_blank" rel="noopener" style="color:#5eead4;font-weight:700">neurosparkai.co →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div><a class="brand" href="#top"><img class="mark" src="assets/img/neurospark-logo.png" alt=""><span class="names"><span class="product">Driveza</span><br><span class="by">by NeuroSpark <span class="ns-ai">AI</span></span></span></a><p class="about">The car rental marketplace and fleet management platform for Pakistan. Designed and developed by NeuroSpark AI.</p></div>
+      <div><h5>Product</h5><ul><li><a href="#platform">Platform</a></li><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#security">Security</a></li></ul></div>
+      <div><h5>Live demo</h5><ul><li><a href="demo.html#/customer">Customer app</a></li><li><a href="demo.html#/business">Business ERP</a></li><li><a href="demo.html#/driver">Driver app</a></li><li><a href="demo.html#/admin">Super Admin</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="https://neurosparkai.co" target="_blank" rel="noopener">NeuroSpark AI</a></li><li><a href="#work-with-us">Work with us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#video">Product video</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 NeuroSpark AI. All rights reserved.</span><span>All names, companies, cars and data shown in the demo are fictional.</span></div>
+  </div>
+</footer>
+
+<script>
+  // sticky nav shadow, mobile menu, scroll reveal, video chapters
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const mb = document.getElementById('menuBtn'), mm = document.getElementById('mobileMenu');
+  mb.addEventListener('click', () => { const o = mm.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  mm.addEventListener('click', (e) => { if (e.target.tagName === 'A') mm.classList.remove('open'); });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  const v = document.getElementById('tour');
+  document.querySelectorAll('.chapters button').forEach((b) => b.addEventListener('click', () => { const go = () => { v.currentTime = Number(b.dataset.t); v.play(); }; if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); } v.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+</script>
 </body>
 </html>

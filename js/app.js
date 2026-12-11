@@ -319,11 +319,11 @@
       const m = S().maintenance.find((x) => x.car === c.id && x.from < d + DB.DAY && d < x.to);
       const cls = b ? 'b-' + b.status : m ? 'b-maint' : '';
       const tip = b ? `${b.id} · ${b.customer}` : m ? m.note : 'Free';
-      return `<td class="${cls} ${d === today ? 'today' : ''}" title="${esc(tip)}" ${b ? `data-href="#/business/booking/${b.id}" style="cursor:pointer"` : ''}></td>`;
+      return `<td class="${cls}" title="${esc(tip)}" ${b ? `data-href="#/business/booking/${b.id}" style="cursor:pointer"` : ''}></td>`;
     };
     return erp('calendar', `<div class="page-title"><div><h1>Availability calendar</h1><div class="muted">Bookings and downtime over the next two weeks. Click a booking to open it.</div></div>
       <div class="row"><button class="btn sm secondary" data-act="nav" data-href="#/business/calendar?o=${off - 7}">← Earlier</button><button class="btn sm secondary" data-act="nav" data-href="#/business/calendar">Today</button><button class="btn sm secondary" data-act="nav" data-href="#/business/calendar?o=${off + 7}">Later →</button></div></div>
-      <div class="card" style="overflow-x:auto"><table class="cal"><tr><th style="min-width:150px">Vehicle</th>${days.map((d) => `<th>${new Date(d).toLocaleDateString('en-GB', { weekday: 'short' })}<br>${new Date(d).getDate()}</th>`).join('')}</tr>
+      <div class="card" style="overflow-x:auto"><table class="cal"><tr><th style="min-width:150px">Vehicle</th>${days.map((d) => `<th class="${d === today ? 'today' : ''}">${new Date(d).toLocaleDateString('en-GB', { weekday: 'short' })}<br>${new Date(d).getDate()}</th>`).join('')}</tr>
       ${fleet.map((c) => `<tr><td class="name"><b style="color:var(--brand-600)">${c.make} ${c.model}</b><div class="muted xs">${c.reg}</div></td>${days.map((d) => cell(c, d)).join('')}</tr>`).join('')}</table>
       <div class="legend"><span><i style="background:#ecfdf5"></i>Free</span><span><i style="background:#0f9488"></i>Booked</span><span><i style="background:#fde68a"></i>Request (held)</span><span><i style="background:#fcd34d"></i>Maintenance</span></div></div>`);
   }
